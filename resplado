@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Universidad Tecnológica del Pacífico</title>
+  <meta name="description" content="little-john-pork-michea-university — sitio institucional.">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:36px auto;padding:0 16px;line-height:1.5}
+    header{text-align:center;margin-bottom:20px}
+    .badge{display:inline-block;padding:6px 10px;background:#f0f0f0;border-radius:6px;font-weight:700}
+    section{margin-top:18px}
+    footer{margin-top:36px;color:#666;text-align:center;font-size:0.9em}
+    .chart-wrap{max-width:700px;margin:18px auto}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>little-john-pork-michea-university</h1>
+    <div class="badge">Institución ficticia — Proyecto escolar</div>
+    <p><small>Este sitio fue creada con fines educativos.</small></p>
+  </header>
+
+  <section id="sobre">
+    <h2>Sobre la universidad</h2>
+    <p>little-john-pork-michea-university es una institución utilizada como ejemplo en demostraciones web y visualización de datos.</p>
+  </section>
+
+  <section id="grafico">
+    <h2>Visualización de ejemplo</h2>
+    <p>La siguiente gráfica muestra una tendencia para ilustrar formatos de presentación.</p>
+    <div class="chart-wrap">
+      <canvas id="miGrafico" width="700" height="400"></canvas>
+    </div>
+    <p><em>Fuente:</em> error>
+  </section>
+
+  <footer>
+    <p></p>
+  </footer>
+
+  <!-- Chart.js desde CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // 
+    const etiquetas = ["2016","2017","2018","2019","2020","2021","2022"];
+    const datos = [12, 19, 15, 22, 18, 24, 27];
+
+    const ctx = document.getElementById('miGrafico').getContext('2d');
+    const miGrafico = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: etiquetas,
+        datasets: [{
+          label: 'Indicador',
+          data: datos,
+          fill: true,
+          tension: 0.3,
+          borderWidth: 2
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { display: true },
+          tooltip: { mode: 'index' }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
